@@ -12,19 +12,20 @@
     "test": "node --experimental-strip-types --test src/navigation.test.ts"
   },
   "dependencies": {
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "lucide-react": "^0.468.0",
     "@netlify/database": "latest",
-    "drizzle-orm": "beta"
+    "@vercel/speed-insights": "^2.1.1",
+    "drizzle-orm": "beta",
+    "lucide-react": "^0.468.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "@types/node": "^22.0.0",
     "@vitejs/plugin-react": "^4.4.0",
-    "vite": "^6.3.0",
+    "drizzle-kit": "beta",
     "typescript": "~5.8.3",
-    "drizzle-kit": "beta"
+    "vite": "^6.3.0"
   }
 }
