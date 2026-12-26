@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ArrowUpRight, Search, Globe2, LayoutGrid, Bookmark, History, Settings, Play, Plus, X, Trash2, Sun, Moon, ArrowRight, BookOpen, Newspaper, Sparkles, Users, Wrench, Compass, ExternalLink } from 'lucide-react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { GRID_ROW2, GRID_ROW3, HUB_APPS, HUB_META } from './catalog';
 import { resolveAddress } from './navigation';
 import './styles.css';
@@ -82,4 +83,4 @@ function App() {
     <dialog ref={dialogRef} onCancel={()=>setModal(false)} onClick={e=>{if(e.target===e.currentTarget)setModal(false);}}><form onSubmit={async e=>{e.preventDefault();const form=e.currentTarget;const data=new FormData(form);setSaving(true);try{const url=resolveAddress(String(data.get('url')));const entry=await library('POST',{kind:'bookmark',title:String(data.get('title')).trim(),url});setEntries(prev=>[entry,...prev]);setError('');setModal(false);form.reset();}catch(err){setError((err as Error).message);}finally{setSaving(false);}}}><div className="section-heading"><h2>Save a good find.</h2><button type="button" className="icon-button" aria-label="Close" onClick={()=>setModal(false)}><X size={20}/></button></div><label>Name<input name="title" required maxLength={240} placeholder="My favorite website"/></label><label>Web address<input name="url" required maxLength={4096} placeholder="https://example.com"/></label>{error&&<p className="modal-error" role="alert">{error}</p>}<button className="primary" disabled={saving}>{saving?'Saving…':'Save bookmark'}<Bookmark size={16}/></button></form></dialog>
   </div>;
 }
-createRoot(document.getElementById('root')!).render(<React.StrictMode><App/></React.StrictMode>);
+createRoot(document.getElementById('root')!).render(<React.StrictMode><App/><SpeedInsights /></React.StrictMode>);
